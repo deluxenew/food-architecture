@@ -2,8 +2,11 @@ import { computed, ref } from 'vue';
 import { type Edge, type Node } from '@vue-flow/core';
 import type { DataModel, Entity } from '~/types/model';
 
-const COL_W = 300; // расстояние между домен-колонками
-const ROW_H = 150; // расстояние между сущностями в колонке
+// Концентрическая радиальная раскладка по «жирности» (числу связей).
+const NODE_W = 220;    // ширина блока-сущности (смещение для центрирования)
+const NODE_H = 140;    // оценка высоты блока
+const RING_STEP = 320; // радиальный шаг между кольцами
+const ARC_GAP = 300;   // дистанция между соседними узлами на кольце
 
 export function useDataModel() {
   const { data: model, error, status } = useFetch<DataModel>('/data-model.json');
@@ -40,17 +43,42 @@ export function useDataModel() {
     selectedId.value = id;
   }
 
-  // Раскладка: домены — колонки, сущности внутри колонки — строки.
+  // Жирность сущности = число связей (исходящие + входящие), по полной модели.
+  const degreeOf = computed(() => {
+    const m: Record<string, number> = {};
+    for (const e of entities.value) {
+      m[e.id] = (e.relations?.length ?? 0) + (e.inbound?.length ?? 0);
+    }
+    return m;
+  });
+
+  // Раскладка: самый связный — в центр; вокруг — кольцами,
+  // с убывающим числом связей (ближе к центру — жирнее).
   const positions = computed(() => {
+    const deg = degreeOf.value;
+    const list = [...filteredEntities.value].sort(
+      (a, b) => (deg[b.id] ?? 0) - (deg[a.id] ?? 0) || a.id.localeCompare(b.id),
+    );
     const pos: Record<string, { x: number; y: number }> = {};
-    domains.value.forEach((d, di) => {
-      const inDomain = entities.value
-        .filter((e) => e.domain === d)
-        .sort((a, b) => a.schema.localeCompare(b.schema) || a.name.localeCompare(b.name));
-      inDomain.forEach((e, ri) => {
-        pos[e.id] = { x: di * COL_W, y: ri * ROW_H };
-      });
-    });
+    if (!list.length) return pos;
+    const CX = 0;
+    const CY = 0;
+    // центр — самый жирный по связям
+    pos[list[0].id] = { x: CX - NODE_W / 2, y: CY - NODE_H / 2 };
+    let idx = 1;
+    let ring = 1;
+    while (idx < list.length) {
+      const R = ring * RING_STEP;
+      const cap = Math.max(1, Math.round((2 * Math.PI * R) / ARC_GAP));
+      for (let j = 0; j < cap && idx < list.length; j++, idx++) {
+        const ang = (2 * Math.PI * j) / cap - Math.PI / 2;
+        pos[list[idx].id] = {
+          x: CX + R * Math.cos(ang) - NODE_W / 2,
+          y: CY + R * Math.sin(ang) - NODE_H / 2,
+        };
+      }
+      ring++;
+    }
     return pos;
   });
 
