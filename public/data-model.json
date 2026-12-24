@@ -1,0 +1,5419 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-24T18:12:10.329Z",
+    "source": "drizzle-schema (fields) + sql-migrations (relations)",
+    "backend": "../backend",
+    "counts": {
+      "entities": 41,
+      "public": 20,
+      "tenant": 21,
+      "fields": 402,
+      "relationsExplicit": 38,
+      "relationsInferred": 28
+    }
+  },
+  "schemas": [
+    "public",
+    "tenant"
+  ],
+  "entities": [
+    {
+      "id": "public.ad_campaigns",
+      "name": "ad_campaigns",
+      "schema": "public",
+      "domain": "ads",
+      "source": "src/database/schema/public/ad-campaigns.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "references": {
+            "table": "tenants",
+            "column": "id",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "type",
+          "column": "type",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "ad_type",
+          "enumValues": [
+            "BANNER",
+            "POPUP",
+            "PUSH"
+          ]
+        },
+        {
+          "name": "placement",
+          "column": "placement",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "ad_placement",
+          "enumValues": [
+            "MENU_BOTTOM",
+            "CART",
+            "ORDER_STATUS",
+            "PROMO_PAGE"
+          ]
+        },
+        {
+          "name": "targeting",
+          "column": "targeting",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "startsAt",
+          "column": "starts_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "endsAt",
+          "column": "ends_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "isActive",
+          "column": "is_active",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "priority",
+          "column": "priority",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.ad_clicks",
+          "column": "campaign_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.ad_creatives",
+          "column": "campaign_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.ad_impressions",
+          "column": "campaign_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "public.ad_clicks",
+      "name": "ad_clicks",
+      "schema": "public",
+      "domain": "ads",
+      "source": "src/database/schema/public/ad-clicks.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "creativeId",
+          "column": "creative_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "campaignId",
+          "column": "campaign_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "sessionId",
+          "column": "session_id",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 120
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userAgent",
+          "column": "user_agent",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 300
+        },
+        {
+          "name": "ip",
+          "column": "ip",
+          "type": "inet",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.ad_creatives",
+          "type": "many-to-one",
+          "column": "creative_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.ad_campaigns",
+          "type": "many-to-one",
+          "column": "campaign_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.ad_creatives",
+      "name": "ad_creatives",
+      "schema": "public",
+      "domain": "ads",
+      "source": "src/database/schema/public/ad-creatives.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "campaignId",
+          "column": "campaign_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "title",
+          "column": "title",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "description",
+          "column": "description",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "imageUrl",
+          "column": "image_url",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "ctaText",
+          "column": "cta_text",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "ctaUrl",
+          "column": "cta_url",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "sortOrder",
+          "column": "sort_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.ad_campaigns",
+          "type": "many-to-one",
+          "column": "campaign_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.ad_clicks",
+          "column": "creative_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.ad_impressions",
+          "column": "creative_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "public.ad_impressions",
+      "name": "ad_impressions",
+      "schema": "public",
+      "domain": "ads",
+      "source": "src/database/schema/public/ad-impressions.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "creativeId",
+          "column": "creative_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "campaignId",
+          "column": "campaign_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "sessionId",
+          "column": "session_id",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 120
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userAgent",
+          "column": "user_agent",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 300
+        },
+        {
+          "name": "ip",
+          "column": "ip",
+          "type": "inet",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.ad_creatives",
+          "type": "many-to-one",
+          "column": "creative_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.ad_campaigns",
+          "type": "many-to-one",
+          "column": "campaign_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.audit_logs",
+      "name": "audit_logs",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/audit-logs.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "action",
+          "column": "action",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "entityType",
+          "column": "entity_type",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "entityId",
+          "column": "entity_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "changes",
+          "column": "changes",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "requestId",
+          "column": "request_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "ip",
+          "column": "ip",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "SET_NULL",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.idempotency_keys",
+      "name": "idempotency_keys",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/idempotency-keys.ts",
+      "fields": [
+        {
+          "name": "key",
+          "column": "key",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "length": 300
+        },
+        {
+          "name": "requestHash",
+          "column": "request_hash",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "responseStatus",
+          "column": "response_status",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "responseBody",
+          "column": "response_body",
+          "type": "jsonb",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.invoices",
+      "name": "invoices",
+      "schema": "public",
+      "domain": "payments",
+      "source": "src/database/schema/public/invoices.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "subscriptionId",
+          "column": "subscription_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "amountKopecks",
+          "column": "amount_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "PENDING",
+          "enum": "invoice_status",
+          "enumValues": [
+            "PENDING",
+            "PAID",
+            "VOID"
+          ]
+        },
+        {
+          "name": "provider",
+          "column": "provider",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 50,
+          "default": "mock"
+        },
+        {
+          "name": "providerInvoiceId",
+          "column": "provider_invoice_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 120
+        },
+        {
+          "name": "paidAt",
+          "column": "paid_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.subscriptions",
+          "type": "many-to-one",
+          "column": "subscription_id",
+          "onDelete": "SET_NULL",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.payments",
+          "column": "invoice_id",
+          "type": "many-to-one",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "id": "public.notification_log",
+      "name": "notification_log",
+      "schema": "public",
+      "domain": "notifications",
+      "source": "src/database/schema/public/notification-log.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "templateSlug",
+          "column": "template_slug",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "channel",
+          "column": "channel",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 20
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "QUEUED",
+          "enum": "notification_status",
+          "enumValues": [
+            "QUEUED",
+            "SENT",
+            "DELIVERED",
+            "FAILED"
+          ]
+        },
+        {
+          "name": "providerMessageId",
+          "column": "provider_message_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "eventId",
+          "column": "event_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "error",
+          "column": "error",
+          "type": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "sentAt",
+          "column": "sent_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        },
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.notification_templates",
+      "name": "notification_templates",
+      "schema": "public",
+      "domain": "notifications",
+      "source": "src/database/schema/public/notification-templates.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "slug",
+          "column": "slug",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "titleTemplate",
+          "column": "title_template",
+          "type": "text",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "bodyTemplate",
+          "column": "body_template",
+          "type": "text",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "channels",
+          "column": "channels",
+          "type": "text[]",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": true
+        },
+        {
+          "name": "isActive",
+          "column": "is_active",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.otp_codes",
+      "name": "otp_codes",
+      "schema": "public",
+      "domain": "auth",
+      "source": "src/database/schema/public/otp-codes.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "identifier",
+          "column": "identifier",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "codeHash",
+          "column": "code_hash",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "codeSalt",
+          "column": "code_salt",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "channel",
+          "column": "channel",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 20
+        },
+        {
+          "name": "purpose",
+          "column": "purpose",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32,
+          "default": "customer_entry"
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "attempts",
+          "column": "attempts",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "consumedAt",
+          "column": "consumed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.outbox_events",
+      "name": "outbox_events",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/outbox-events.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "bigserial",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "eventType",
+          "column": "event_type",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "aggregateType",
+          "column": "aggregate_type",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 50
+        },
+        {
+          "name": "aggregateId",
+          "column": "aggregate_id",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "payload",
+          "column": "payload",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "sequence",
+          "column": "sequence",
+          "type": "bigint",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "dispatchedAt",
+          "column": "dispatched_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.password_reset_tokens",
+      "name": "password_reset_tokens",
+      "schema": "public",
+      "domain": "auth",
+      "source": "src/database/schema/public/password-reset-tokens.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tokenHash",
+          "column": "token_hash",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "usedAt",
+          "column": "used_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/001_password_reset.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.platform_settings",
+      "name": "platform_settings",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/platform-settings.ts",
+      "fields": [
+        {
+          "name": "key",
+          "column": "key",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "value",
+          "column": "value",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedBy",
+          "column": "updated_by",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "updated_by",
+          "onDelete": "SET_NULL",
+          "source": "migrations/public/006_platform_settings.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.push_subscriptions",
+      "name": "push_subscriptions",
+      "schema": "public",
+      "domain": "notifications",
+      "source": "src/database/schema/public/push-subscriptions.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "endpoint",
+          "column": "endpoint",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 1000
+        },
+        {
+          "name": "p256dh",
+          "column": "p256dh",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "auth",
+          "column": "auth",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "lastSeenAt",
+          "column": "last_seen_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        },
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.refresh_tokens",
+      "name": "refresh_tokens",
+      "schema": "public",
+      "domain": "auth",
+      "source": "src/database/schema/public/refresh-tokens.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tokenHash",
+          "column": "token_hash",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "familyId",
+          "column": "family_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "revokedAt",
+          "column": "revoked_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "replacedBy",
+          "column": "replaced_by",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userAgent",
+          "column": "user_agent",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 300
+        },
+        {
+          "name": "ip",
+          "column": "ip",
+          "type": "inet",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.staff_invites",
+      "name": "staff_invites",
+      "schema": "public",
+      "domain": "auth",
+      "source": "src/database/schema/public/staff-invites.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "phone",
+          "column": "phone",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "role",
+          "column": "role",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "codeHash",
+          "column": "code_hash",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "codeSalt",
+          "column": "code_salt",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "consumedAt",
+          "column": "consumed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "invitedBy",
+          "column": "invited_by",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/005_staff_invites.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "invited_by",
+          "onDelete": "SET_NULL",
+          "source": "migrations/public/005_staff_invites.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.subscriptions",
+      "name": "subscriptions",
+      "schema": "public",
+      "domain": "payments",
+      "source": "src/database/schema/public/subscriptions.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "plan",
+          "column": "plan",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "tenant_plan",
+          "enumValues": [
+            "FREE",
+            "BASIC",
+            "BUSINESS",
+            "PREMIUM"
+          ]
+        },
+        {
+          "name": "amountKopecks",
+          "column": "amount_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "ACTIVE",
+          "enum": "subscription_status",
+          "enumValues": [
+            "ACTIVE",
+            "PAST_DUE",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "currentPeriodEnd",
+          "column": "current_period_end",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "nextBillingAt",
+          "column": "next_billing_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "graceUntil",
+          "column": "grace_until",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.invoices",
+          "column": "subscription_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "public.telegram_link_tokens",
+      "name": "telegram_link_tokens",
+      "schema": "public",
+      "domain": "auth",
+      "source": "src/database/schema/public/telegram-link-tokens.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "jti",
+          "column": "jti",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "references": {
+            "table": "tenants",
+            "column": "id",
+            "onDelete": "cascade"
+          }
+        },
+        {
+          "name": "role",
+          "column": "role",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "expiresAt",
+          "column": "expires_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "consumedAt",
+          "column": "consumed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/003_telegram.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/public/003_telegram.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "public.tenants",
+      "name": "tenants",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/tenants.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "slug",
+          "column": "slug",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "schemaName",
+          "column": "schema_name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "legalName",
+          "column": "legal_name",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "phone",
+          "column": "phone",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "plan",
+          "column": "plan",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "FREE",
+          "enum": "tenant_plan",
+          "enumValues": [
+            "FREE",
+            "BASIC",
+            "BUSINESS",
+            "PREMIUM"
+          ]
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "ACTIVE",
+          "enum": "tenant_status",
+          "enumValues": [
+            "ACTIVE",
+            "SUSPENDED",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "settings",
+          "column": "settings",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.ad_campaigns",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.ad_clicks",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.ad_impressions",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.audit_logs",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.invoices",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.notification_log",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.outbox_events",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.push_subscriptions",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.staff_invites",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.subscriptions",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.telegram_link_tokens",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.users",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.ad_stats_daily",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.categories",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.courier_ratings",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.couriers",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.customers",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.delivery_orders",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.files",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.modifier_options",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.order_number_seq",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.order_stats_daily",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.orders",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.payments",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.product_modifiers",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.products",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.queue_items",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.stations",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.tenant_settings",
+          "column": "tenant_id",
+          "type": "many-to-one",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "id": "public.users",
+      "name": "users",
+      "schema": "public",
+      "domain": "platform",
+      "source": "src/database/schema/public/users.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "phone",
+          "column": "phone",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "passwordHash",
+          "column": "password_hash",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "avatarUrl",
+          "column": "avatar_url",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "telegramChatId",
+          "column": "telegram_chat_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "role",
+          "column": "role",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "user_role",
+          "enumValues": [
+            "SUPER_ADMIN",
+            "TENANT_OWNER",
+            "MANAGER",
+            "STAFF",
+            "COURIER",
+            "CUSTOMER"
+          ]
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "isActive",
+          "column": "is_active",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "lastLoginAt",
+          "column": "last_login_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": "SET_NULL",
+          "source": "migrations/public/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.audit_logs",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.notification_log",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.password_reset_tokens",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.platform_settings",
+          "column": "updated_by",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.push_subscriptions",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.refresh_tokens",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.staff_invites",
+          "column": "invited_by",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "public.telegram_link_tokens",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.couriers",
+          "column": "user_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.ad_stats_daily",
+      "name": "ad_stats_daily",
+      "schema": "tenant",
+      "domain": "ads",
+      "source": "src/database/schema/tenant/ad-stats-daily.ts",
+      "fields": [
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "date",
+          "column": "date",
+          "type": "date",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "campaignId",
+          "column": "campaign_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "impressions",
+          "column": "impressions",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "clicks",
+          "column": "clicks",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "ctr",
+          "column": "ctr",
+          "type": "numeric",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "conversions",
+          "column": "conversions",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.categories",
+      "name": "categories",
+      "schema": "tenant",
+      "domain": "menu",
+      "source": "src/database/schema/tenant/categories.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "slug",
+          "column": "slug",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "description",
+          "column": "description",
+          "type": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "icon",
+          "column": "icon",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "sortOrder",
+          "column": "sort_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "isActive",
+          "column": "is_active",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "parentId",
+          "column": "parent_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.products",
+          "column": "category_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.courier_ratings",
+      "name": "courier_ratings",
+      "schema": "tenant",
+      "domain": "customers",
+      "source": "src/database/schema/tenant/courier-ratings.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveryId",
+          "column": "delivery_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "stars",
+          "column": "stars",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "customerPhone",
+          "column": "customer_phone",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.delivery_orders",
+          "type": "many-to-one",
+          "column": "delivery_id",
+          "onDelete": null,
+          "source": "migrations/tenant/003_courier_rating.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.couriers",
+      "name": "couriers",
+      "schema": "tenant",
+      "domain": "customers",
+      "source": "src/database/schema/tenant/couriers.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "phone",
+          "column": "phone",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "AVAILABLE",
+          "enum": "courier_status",
+          "enumValues": [
+            "AVAILABLE",
+            "DELIVERING",
+            "OFFLINE"
+          ]
+        },
+        {
+          "name": "currentOrderId",
+          "column": "current_order_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "ratingOverrideHundredths",
+          "column": "rating_override_hundredths",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.users",
+          "type": "many-to-one",
+          "column": "user_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.delivery_orders",
+          "column": "courier_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.customer_favorites",
+      "name": "customer_favorites",
+      "schema": "tenant",
+      "domain": "customers",
+      "source": "src/database/schema/tenant/customer-favorites.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "productId",
+          "column": "product_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/005_customer_favorites.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.products",
+          "type": "many-to-one",
+          "column": "product_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.customers",
+      "name": "customers",
+      "schema": "tenant",
+      "domain": "customers",
+      "source": "src/database/schema/tenant/customers.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "phone",
+          "column": "phone",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 32
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "addresses",
+          "column": "addresses",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "[]"
+        },
+        {
+          "name": "lastOrderAt",
+          "column": "last_order_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "ordersCount",
+          "column": "orders_count",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "totalSpentKopecks",
+          "column": "total_spent_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "public.ad_clicks",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.ad_impressions",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.notification_log",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "public.push_subscriptions",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.customer_favorites",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.loyalty_accounts",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.loyalty_transactions",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.orders",
+          "column": "customer_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.delivery_orders",
+      "name": "delivery_orders",
+      "schema": "tenant",
+      "domain": "delivery",
+      "source": "src/database/schema/tenant/delivery-orders.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderId",
+          "column": "order_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false
+        },
+        {
+          "name": "courierId",
+          "column": "courier_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "WAITING",
+          "enum": "delivery_status",
+          "enumValues": [
+            "WAITING",
+            "ASSIGNED",
+            "PICKED_UP",
+            "DELIVERING",
+            "DELIVERED",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "pickupAddress",
+          "column": "pickup_address",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveryAddress",
+          "column": "delivery_address",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "distanceMeters",
+          "column": "distance_meters",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "estimatedMinutes",
+          "column": "estimated_minutes",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "actualMinutes",
+          "column": "actual_minutes",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "feeKopecks",
+          "column": "fee_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "assignedAt",
+          "column": "assigned_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "pickedUpAt",
+          "column": "picked_up_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveredAt",
+          "column": "delivered_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.orders",
+          "type": "many-to-one",
+          "column": "order_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.couriers",
+          "type": "many-to-one",
+          "column": "courier_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.courier_ratings",
+          "column": "delivery_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.files",
+      "name": "files",
+      "schema": "tenant",
+      "domain": "files",
+      "source": "src/database/schema/tenant/files.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "category",
+          "column": "category",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 20
+        },
+        {
+          "name": "key",
+          "column": "key",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "originalName",
+          "column": "original_name",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 255
+        },
+        {
+          "name": "contentType",
+          "column": "content_type",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "sizeBytes",
+          "column": "size_bytes",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "url",
+          "column": "url",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 1000
+        },
+        {
+          "name": "createdBy",
+          "column": "created_by",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.loyalty_accounts",
+      "name": "loyalty_accounts",
+      "schema": "tenant",
+      "domain": "loyalty",
+      "source": "src/database/schema/tenant/loyalty-accounts.ts",
+      "fields": [
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "balancePoints",
+          "column": "balance_points",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/009_loyalty.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.loyalty_transactions",
+      "name": "loyalty_transactions",
+      "schema": "tenant",
+      "domain": "loyalty",
+      "source": "src/database/schema/tenant/loyalty-transactions.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderId",
+          "column": "order_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "type",
+          "column": "type",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 16
+        },
+        {
+          "name": "points",
+          "column": "points",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "balanceAfter",
+          "column": "balance_after",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "comment",
+          "column": "comment",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/009_loyalty.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.orders",
+          "type": "many-to-one",
+          "column": "order_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.modifier_options",
+      "name": "modifier_options",
+      "schema": "tenant",
+      "domain": "menu",
+      "source": "src/database/schema/tenant/modifier-options.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "modifierId",
+          "column": "modifier_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "priceDeltaKopecks",
+          "column": "price_delta_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "isDefault",
+          "column": "is_default",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "false"
+        },
+        {
+          "name": "sortOrder",
+          "column": "sort_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.product_modifiers",
+          "type": "many-to-one",
+          "column": "modifier_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.order_items",
+      "name": "order_items",
+      "schema": "tenant",
+      "domain": "orders",
+      "source": "src/database/schema/tenant/order-items.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "orderId",
+          "column": "order_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "productId",
+          "column": "product_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "productNameSnapshot",
+          "column": "product_name_snapshot",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "quantity",
+          "column": "quantity",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "unitPriceKopecksSnapshot",
+          "column": "unit_price_kopecks_snapshot",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "modifiers",
+          "column": "modifiers",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "[]"
+        },
+        {
+          "name": "totalPriceKopecks",
+          "column": "total_price_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "comment",
+          "column": "comment",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 300
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.orders",
+          "type": "many-to-one",
+          "column": "order_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.products",
+          "type": "many-to-one",
+          "column": "product_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.order_number_seq",
+      "name": "order_number_seq",
+      "schema": "tenant",
+      "domain": "orders",
+      "source": "src/database/schema/tenant/order-number-seq.ts",
+      "fields": [
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "lastNumber",
+          "column": "last_number",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.order_stats_daily",
+      "name": "order_stats_daily",
+      "schema": "tenant",
+      "domain": "analytics",
+      "source": "src/database/schema/tenant/order-stats-daily.ts",
+      "fields": [
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "date",
+          "column": "date",
+          "type": "date",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderCount",
+          "column": "order_count",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "revenueKopecks",
+          "column": "revenue_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "avgCheckKopecks",
+          "column": "avg_check_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "cancelledCount",
+          "column": "cancelled_count",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "avgCookingMinutes",
+          "column": "avg_cooking_minutes",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "topProducts",
+          "column": "top_products",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "[]"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.orders",
+      "name": "orders",
+      "schema": "tenant",
+      "domain": "orders",
+      "source": "src/database/schema/tenant/orders.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderNumber",
+          "column": "order_number",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "customerId",
+          "column": "customer_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "CREATED",
+          "enum": "order_status",
+          "enumValues": [
+            "CREATED",
+            "CONFIRMED",
+            "COOKING",
+            "READY",
+            "DELIVERING",
+            "COMPLETED",
+            "CANCELLED"
+          ]
+        },
+        {
+          "name": "orderType",
+          "column": "order_type",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "order_type",
+          "enumValues": [
+            "DINE_IN",
+            "TAKEAWAY",
+            "DELIVERY"
+          ]
+        },
+        {
+          "name": "subtotalKopecks",
+          "column": "subtotal_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "discountKopecks",
+          "column": "discount_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "deliveryFeeKopecks",
+          "column": "delivery_fee_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "totalKopecks",
+          "column": "total_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "comment",
+          "column": "comment",
+          "type": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveryAddress",
+          "column": "delivery_address",
+          "type": "jsonb",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "customerAccessTokenHash",
+          "column": "customer_access_token_hash",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "version",
+          "column": "version",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "1"
+        },
+        {
+          "name": "confirmedAt",
+          "column": "confirmed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "cookingAt",
+          "column": "cooking_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "readyAt",
+          "column": "ready_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "completedAt",
+          "column": "completed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "cancelledAt",
+          "column": "cancelled_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "cancelReason",
+          "column": "cancel_reason",
+          "type": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.customers",
+          "type": "many-to-one",
+          "column": "customer_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.delivery_orders",
+          "column": "order_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.loyalty_transactions",
+          "column": "order_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.order_items",
+          "column": "order_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.payments",
+          "column": "order_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.queue_items",
+          "column": "order_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.payments",
+      "name": "payments",
+      "schema": "tenant",
+      "domain": "payments",
+      "source": "src/database/schema/tenant/payments.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderId",
+          "column": "order_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "invoiceId",
+          "column": "invoice_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "method",
+          "column": "method",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "payment_method",
+          "enumValues": [
+            "CASH",
+            "CARD",
+            "ONLINE"
+          ]
+        },
+        {
+          "name": "status",
+          "column": "status",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "PENDING",
+          "enum": "payment_status",
+          "enumValues": [
+            "PENDING",
+            "PAID",
+            "FAILED",
+            "REFUNDED"
+          ]
+        },
+        {
+          "name": "amountKopecks",
+          "column": "amount_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "provider",
+          "column": "provider",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 50,
+          "default": "mock"
+        },
+        {
+          "name": "providerPaymentId",
+          "column": "provider_payment_id",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 120
+        },
+        {
+          "name": "idempotencyKey",
+          "column": "idempotency_key",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 128
+        },
+        {
+          "name": "paidAt",
+          "column": "paid_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.orders",
+          "type": "many-to-one",
+          "column": "order_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        },
+        {
+          "to": "public.invoices",
+          "type": "many-to-one",
+          "column": "invoice_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.product_modifiers",
+      "name": "product_modifiers",
+      "schema": "tenant",
+      "domain": "menu",
+      "source": "src/database/schema/tenant/product-modifiers.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "productId",
+          "column": "product_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "isRequired",
+          "column": "is_required",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "false"
+        },
+        {
+          "name": "maxSelect",
+          "column": "max_select",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "1"
+        },
+        {
+          "name": "sortOrder",
+          "column": "sort_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.products",
+          "type": "many-to-one",
+          "column": "product_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.modifier_options",
+          "column": "modifier_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.products",
+      "name": "products",
+      "schema": "tenant",
+      "domain": "menu",
+      "source": "src/database/schema/tenant/products.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "categoryId",
+          "column": "category_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 200
+        },
+        {
+          "name": "slug",
+          "column": "slug",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "description",
+          "column": "description",
+          "type": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "priceKopecks",
+          "column": "price_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "oldPriceKopecks",
+          "column": "old_price_kopecks",
+          "type": "bigint",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "imageUrl",
+          "column": "image_url",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "icon",
+          "column": "icon",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 64
+        },
+        {
+          "name": "isAvailable",
+          "column": "is_available",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "preparationTimeMin",
+          "column": "preparation_time_min",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "10"
+        },
+        {
+          "name": "weightGrams",
+          "column": "weight_grams",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "calories",
+          "column": "calories",
+          "type": "integer",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "tags",
+          "column": "tags",
+          "type": "text[]",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": true,
+          "default": "[]"
+        },
+        {
+          "name": "sortOrder",
+          "column": "sort_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "version",
+          "column": "version",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "1"
+        },
+        {
+          "name": "deletedAt",
+          "column": "deleted_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.categories",
+          "type": "many-to-one",
+          "column": "category_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.customer_favorites",
+          "column": "product_id",
+          "type": "many-to-one",
+          "inferred": true
+        },
+        {
+          "from": "tenant.order_items",
+          "column": "product_id",
+          "type": "many-to-one",
+          "inferred": false
+        },
+        {
+          "from": "tenant.product_modifiers",
+          "column": "product_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.queue_items",
+      "name": "queue_items",
+      "schema": "tenant",
+      "domain": "orders",
+      "source": "src/database/schema/tenant/queue-items.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "orderId",
+          "column": "order_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": true,
+          "isArray": false
+        },
+        {
+          "name": "stationId",
+          "column": "station_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "priority",
+          "column": "priority",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "3"
+        },
+        {
+          "name": "position",
+          "column": "position",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "estimatedMinutes",
+          "column": "estimated_minutes",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "startedAt",
+          "column": "started_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "completedAt",
+          "column": "completed_at",
+          "type": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "tenant.orders",
+          "type": "many-to-one",
+          "column": "order_id",
+          "onDelete": "CASCADE",
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "tenant.stations",
+          "type": "many-to-one",
+          "column": "station_id",
+          "onDelete": null,
+          "source": "migrations/tenant/000_init.sql",
+          "inferred": false
+        },
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    },
+    {
+      "id": "tenant.stations",
+      "name": "stations",
+      "schema": "tenant",
+      "domain": "menu",
+      "source": "src/database/schema/tenant/stations.ts",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false,
+          "default": "random"
+        },
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 100
+        },
+        {
+          "name": "type",
+          "column": "type",
+          "type": "enum",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "enum": "station_type",
+          "enumValues": [
+            "GRILL",
+            "ASSEMBLY",
+            "PACKING",
+            "CUSTOM"
+          ]
+        },
+        {
+          "name": "capacity",
+          "column": "capacity",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "3"
+        },
+        {
+          "name": "isActive",
+          "column": "is_active",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "stepOrder",
+          "column": "step_order",
+          "type": "integer",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "createdAt",
+          "column": "created_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": [
+        {
+          "from": "tenant.queue_items",
+          "column": "station_id",
+          "type": "many-to-one",
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "id": "tenant.tenant_settings",
+      "name": "tenant_settings",
+      "schema": "tenant",
+      "domain": "tenant",
+      "source": "src/database/schema/tenant/tenant-settings.ts",
+      "fields": [
+        {
+          "name": "tenantId",
+          "column": "tenant_id",
+          "type": "uuid",
+          "notNull": false,
+          "primaryKey": true,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "logoUrl",
+          "column": "logo_url",
+          "type": "varchar",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 500
+        },
+        {
+          "name": "colors",
+          "column": "colors",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "workingHours",
+          "column": "working_hours",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveryZone",
+          "column": "delivery_zone",
+          "type": "jsonb",
+          "notNull": false,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "deliveryBaseFeeKopecks",
+          "column": "delivery_base_fee_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "deliveryPerKmKopecks",
+          "column": "delivery_per_km_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "minOrderKopecks",
+          "column": "min_order_kopecks",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "0"
+        },
+        {
+          "name": "currency",
+          "column": "currency",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 3,
+          "default": "RUB"
+        },
+        {
+          "name": "timezone",
+          "column": "timezone",
+          "type": "varchar",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "length": 50,
+          "default": "Europe/Moscow"
+        },
+        {
+          "name": "acceptsOrders",
+          "column": "accepts_orders",
+          "type": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "true"
+        },
+        {
+          "name": "cancelSettings",
+          "column": "cancel_settings",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "loyaltySettings",
+          "column": "loyalty_settings",
+          "type": "jsonb",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "maxStorageBytes",
+          "column": "max_storage_bytes",
+          "type": "bigint",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false
+        },
+        {
+          "name": "updatedAt",
+          "column": "updated_at",
+          "type": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "unique": false,
+          "isArray": false,
+          "default": "now()"
+        }
+      ],
+      "relations": [
+        {
+          "to": "public.tenants",
+          "type": "many-to-one",
+          "column": "tenant_id",
+          "onDelete": null,
+          "source": "inferred (naming-convention)",
+          "inferred": true
+        }
+      ],
+      "inbound": []
+    }
+  ]
+}

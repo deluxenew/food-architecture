@@ -1,0 +1,28 @@
+{
+  "name": "food-architecture",
+  "private": true,
+  "type": "module",
+  "description": "Интерактивная карта сущностей и связей БД Shawarma Platform — входно-выходная точка для изменений схемы",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "typecheck": "vue-tsc --build",
+    "model": "node scripts/generate-model.mjs"
+  },
+  "dependencies": {
+    "@vue-flow/background": "^1.0.0",
+    "@vue-flow/controls": "^1.0.0",
+    "@vue-flow/core": "^1.0.0",
+    "@vue-flow/minimap": "^1.0.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.6"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

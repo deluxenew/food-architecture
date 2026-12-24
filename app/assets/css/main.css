@@ -1,0 +1,180 @@
+:root {
+  --bg: #0b1220;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --public: #38bdf8;
+  --tenant: #a78bfa;
+  --pk: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-wrap: wrap;
+}
+.app-header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.app-header .meta { color: var(--muted); font-size: 12px; }
+.app-header .spacer { flex: 1; }
+.app-header label.toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; cursor: pointer; }
+
+.app-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- левый индекс ---- */
+.index {
+  width: 280px;
+  min-width: 280px;
+  border-right: 1px solid var(--border);
+  background: var(--panel-2);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.index-controls { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+.index-controls input.search {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+}
+.domain-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.domain-filters button {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+.domain-filters button.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+
+.entity-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
+.entity-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+.entity-list li:hover { background: rgba(148, 163, 184, 0.08); }
+.entity-list li.active { background: rgba(245, 158, 11, 0.16); outline: 1px solid var(--accent); }
+.entity-list .el-name { font-weight: 600; flex: 1; }
+.el-schema { font-size: 10px; padding: 1px 6px; border-radius: 999px; text-transform: uppercase; }
+.el-schema.public { background: rgba(56, 189, 248, 0.18); color: var(--public); }
+.el-schema.tenant { background: rgba(167, 139, 250, 0.18); color: var(--tenant); }
+.el-domain { font-size: 11px; color: var(--muted); }
+
+/* ---- центр: граф ---- */
+.graph-wrap { flex: 1; min-width: 0; position: relative; background: var(--bg); }
+.graph-wrap .vue-flow { width: 100%; height: 100%; }
+.graph-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+}
+
+/* ---- кастомная нода-сущность ---- */
+.entity-node {
+  width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: box-shadow 0.12s, border-color 0.12s, opacity 0.12s;
+}
+.entity-node.schema-public { border-left: 3px solid var(--public); }
+.entity-node.schema-tenant { border-left: 3px solid var(--tenant); }
+.entity-node.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5); }
+.entity-node.is-dimmed { opacity: 0.35; }
+.en-head { display: flex; align-items: center; gap: 6px; }
+.en-name { font-weight: 700; font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-badge { font-size: 9px; padding: 1px 6px; border-radius: 999px; text-transform: uppercase; }
+.en-badge.public { background: rgba(56, 189, 248, 0.18); color: var(--public); }
+.en-badge.tenant { background: rgba(167, 139, 250, 0.18); color: var(--tenant); }
+.en-domain { font-size: 10px; color: var(--muted); margin: 2px 0 6px; }
+.en-fields { display: flex; flex-wrap: wrap; gap: 4px; }
+.en-field {
+  font-size: 10px; padding: 1px 6px; border-radius: 6px;
+  background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+}
+.en-field.pk { color: var(--pk); border-color: rgba(251, 191, 36, 0.5); }
+.en-more { font-size: 10px; color: var(--muted); align-self: center; }
+.en-count { font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+/* ---- правая панель деталей ---- */
+.detail {
+  width: 360px;
+  min-width: 360px;
+  border-left: 1px solid var(--border);
+  background: var(--panel-2);
+  overflow-y: auto;
+  padding: 16px;
+}
+.detail .empty { color: var(--muted); }
+.detail header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.detail h2 { margin: 0; font-size: 18px; }
+.detail .badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+.detail .badge.public { background: rgba(56, 189, 248, 0.18); color: var(--public); }
+.detail .badge.tenant { background: rgba(167, 139, 250, 0.18); color: var(--tenant); }
+.detail .dom { font-size: 12px; color: var(--muted); }
+.detail .src { font-size: 11px; color: var(--muted); margin: 4px 0 16px; word-break: break-all; }
+.detail section { margin-bottom: 20px; }
+.detail h3 { font-size: 13px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.detail table.fields { width: 100%; border-collapse: collapse; font-size: 12px; }
+.detail table.fields td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.detail .fname { font-weight: 600; width: 40%; }
+.detail .fname .pk { color: var(--pk); font-size: 10px; margin-left: 4px; }
+.detail .ftype { color: var(--public); width: 26%; }
+.detail .fopt { color: var(--muted); font-size: 11px; }
+.detail .fopt span { margin-right: 6px; }
+.enum-block { font-size: 11px; color: var(--muted); margin-top: 6px; padding: 6px 8px; background: var(--panel); border-radius: 6px; }
+.enum-block b { color: var(--text); }
+.detail ul.rel { list-style: none; margin: 0; padding: 0; }
+.detail ul.rel li {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 6px 8px; border-radius: 8px; cursor: pointer; margin-bottom: 4px;
+  background: var(--panel); border: 1px solid var(--border); font-size: 12px;
+}
+.detail ul.rel li:hover { border-color: var(--accent); }
+.detail ul.rel code { color: var(--public); font-size: 11px; }
+.detail .tag { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+.detail .tag.inferred { color: #fca5a5; }
+
+/* Vue Flow переопределения под тёмную тему */
+.vue-flow__controls button { background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border); }
+.vue-flow__minimap { background: var(--panel-2); }
+.vue-flow__edge { cursor: pointer; }
