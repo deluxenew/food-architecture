@@ -91,6 +91,15 @@ const cls = computed(() => ({
   border-radius: 7px;
   padding: 3px 8px;
 }
-.en-name { font-size: 0.85rem; font-weight: 600; color: var(--text); line-height: 1.2; }
-.en-count { font-size: 0.66rem; color: var(--muted); line-height: 1.15; }
+.en-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.en-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.15;
+}
 </style>

@@ -43,6 +43,9 @@ function onPaneClick() {
       <Controls position="bottom-left" />
       <MiniMap position="bottom-right" :pannable="true" :zoomable="true" />
     </VueFlow>
+    <div v-if="nodes.length === 0" class="graph-empty">
+      Все сущности скрыты фильтром — очистите поиск или доменный фильтр.
+    </div>
     <div class="graph-legend">
       <div class="lg-row"><span class="lg-poly"></span> размер полигона ∝ числу связей</div>
       <div class="lg-row"><span class="lg-line lg-explicit"></span> явная связь (FK)</div>
@@ -61,16 +64,16 @@ function onPaneClick() {
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 8px 11px;
+  gap: 6px;
+  padding: 10px 12px;
   background: rgba(15, 23, 42, 0.88);
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   pointer-events: none;
 }
-.lg-row { display: flex; align-items: center; gap: 7px; }
+.lg-row { display: flex; align-items: center; gap: 8px; }
 .lg-poly {
   width: 11px;
   height: 11px;

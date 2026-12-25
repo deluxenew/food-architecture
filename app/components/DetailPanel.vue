@@ -76,8 +76,12 @@ const enumFields = computed(() =>
       </section>
     </template>
 
-    <p v-else class="empty">
-      Выберите сущность в графе или в списке слева — здесь появится её полная структура и связи.
-    </p>
+    <div v-else class="empty">
+      <svg class="empty-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="none" stroke="currentColor" stroke-width="2" />
+        <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.5" />
+      </svg>
+      <p>Выберите сущность в графе или в списке слева — здесь появится её полная структура и связи.</p>
+    </div>
   </aside>
 </template>

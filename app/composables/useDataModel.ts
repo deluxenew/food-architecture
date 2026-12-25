@@ -59,7 +59,7 @@ function circularMean(dirs: number[]): number {
 
 interface Geom { faces: number; radius: number; apothem: number; theta: number }
 
-// Силováя раскладка позиций (Fruchterman–Reingold + радиальная по degree +
+// Сплошная раскладка позиций (Fruchterman–Reingold + радиальная по degree +
 // жёсткая коллизия С УЧЁТОМ РАДИУСОВ полигонов — крупные не накладываются).
 function forceLayout(
   ents: Entity[],
