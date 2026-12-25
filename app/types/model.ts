@@ -42,6 +42,14 @@ export interface Entity {
   inbound?: Inbound[];
 }
 
+/** Геометрия «связного полигона» сущности. */
+export interface Geom {
+  faces: number;    // граней (= max(4, число связей))
+  radius: number;   // огибающий радиус (из фиксированной длины грани)
+  apothem: number;  // расстояние от центра до середины грани
+  theta: number;    // поворот полигона (нормали смотрят на соседей)
+}
+
 export interface ModelMeta {
   generatedAt: string;
   source: string;

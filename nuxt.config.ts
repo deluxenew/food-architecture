@@ -1,3 +1,7 @@
+// Nuxt-конфиг исполняется в Node; process.env нужен для порта dev-сервера.
+// @types/node в проекте не подключён, поэтому минимальное объявление.
+declare const process: { env: Record<string, string | undefined> };
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-24',
   devtools: { enabled: false },
